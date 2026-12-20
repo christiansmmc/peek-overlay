@@ -6,9 +6,9 @@ pub fn fmt_fps(v: Option<u32>) -> String {
     v.map_or_else(|| DASH.to_string(), |n| n.to_string())
 }
 
-/// One decimal place with a comma ("6,9").
+/// One decimal place ("6.9").
 pub fn fmt_ms(v: Option<f32>) -> String {
-    v.map_or_else(|| DASH.to_string(), |n| format!("{n:.1}").replace('.', ","))
+    v.map_or_else(|| DASH.to_string(), |n| format!("{n:.1}"))
 }
 
 /// "96%" and "71°" parts joined by " " (Line) or " · " (Card); a missing value is "—".
@@ -32,8 +32,8 @@ mod tests {
     use super::*;
 
     #[test]
-    fn format_values_pt_br() {
-        assert_eq!(fmt_ms(Some(6.94)), "6,9");
+    fn format_values() {
+        assert_eq!(fmt_ms(Some(6.94)), "6.9");
         assert_eq!(fmt_ms(None), "—");
         assert_eq!(fmt_fps(Some(142)), "142");
         assert_eq!(fmt_fps(None), "—");

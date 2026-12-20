@@ -11,7 +11,7 @@ export interface OverlayProps {
 /** Overlay background: rgba(12,12,18) with alpha = opacity (the text stays opaque). */
 export const overlayBg = (opacity: number) => `rgba(12,12,18,${(opacity / 100).toFixed(2)})`;
 
-/** "Linha" style: one 26px pill. */
+/** "Line" style: one 26px pill. */
 export function OverlayLine({ show, sample: s, opacity }: OverlayProps) {
   const gpu = show.gpuUse || show.gpuTemp;
   const cpu = show.cpuUse || show.cpuTemp;
@@ -46,7 +46,7 @@ export function OverlayLine({ show, sample: s, opacity }: OverlayProps) {
           <span>{fmtPair(show.cpuUse, s.cpuUse, show.cpuTemp, s.cpuTemp, 'line')}</span>
         </span>
       )}
-      {!show.fps && !show.graph && !gpu && !cpu && <span class="ovl-none">Nenhuma métrica</span>}
+      {!show.fps && !show.graph && !gpu && !cpu && <span class="ovl-none">No metrics</span>}
     </div>
   );
 }

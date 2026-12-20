@@ -20,14 +20,14 @@ interface PosDef {
 
 // The prototype's POS table.
 const POS: Record<Pos, PosDef> = {
-  tl: { name: 'Canto superior esquerdo', top: '8px', left: '8px', o: 'top left', x: '14px', y: '14px' },
-  tc: { name: 'Centro superior', top: '8px', left: '50%', tx: 'translateX(-50%) ', o: 'top center', x: '50%', y: '14px' },
-  tr: { name: 'Canto superior direito', top: '8px', right: '8px', o: 'top right', x: 'calc(100% - 14px)', y: '14px' },
-  ml: { name: 'Centro esquerdo', top: '50%', left: '8px', tx: 'translateY(-50%) ', o: 'left center', x: '14px', y: '50%' },
-  mr: { name: 'Centro direito', top: '50%', right: '8px', tx: 'translateY(-50%) ', o: 'right center', x: 'calc(100% - 14px)', y: '50%' },
-  bl: { name: 'Canto inferior esquerdo', bottom: '8px', left: '8px', o: 'bottom left', x: '14px', y: 'calc(100% - 14px)' },
-  bc: { name: 'Centro inferior', bottom: '8px', left: '50%', tx: 'translateX(-50%) ', o: 'bottom center', x: '50%', y: 'calc(100% - 14px)' },
-  br: { name: 'Canto inferior direito', bottom: '8px', right: '8px', o: 'bottom right', x: 'calc(100% - 14px)', y: 'calc(100% - 14px)' },
+  tl: { name: 'Top left', top: '8px', left: '8px', o: 'top left', x: '14px', y: '14px' },
+  tc: { name: 'Top center', top: '8px', left: '50%', tx: 'translateX(-50%) ', o: 'top center', x: '50%', y: '14px' },
+  tr: { name: 'Top right', top: '8px', right: '8px', o: 'top right', x: 'calc(100% - 14px)', y: '14px' },
+  ml: { name: 'Middle left', top: '50%', left: '8px', tx: 'translateY(-50%) ', o: 'left center', x: '14px', y: '50%' },
+  mr: { name: 'Middle right', top: '50%', right: '8px', tx: 'translateY(-50%) ', o: 'right center', x: 'calc(100% - 14px)', y: '50%' },
+  bl: { name: 'Bottom left', bottom: '8px', left: '8px', o: 'bottom left', x: '14px', y: 'calc(100% - 14px)' },
+  bc: { name: 'Bottom center', bottom: '8px', left: '50%', tx: 'translateX(-50%) ', o: 'bottom center', x: '50%', y: 'calc(100% - 14px)' },
+  br: { name: 'Bottom right', bottom: '8px', right: '8px', o: 'bottom right', x: 'calc(100% - 14px)', y: 'calc(100% - 14px)' },
 };
 
 /** What the overlay draws: metrics that are on and available (effects::effective_metrics). */
@@ -74,14 +74,14 @@ export function Preview({ settings, availability, driver, overlayVisible, sample
   return (
     <div class="preview">
       <div class="preview-head">
-        <span class="section-label">Prévia · clique para posicionar</span>
+        <span class="section-label">Preview · click to position</span>
         <span class="preview-pos">
           {p.name}
-          {fit < 0.995 ? ' · prévia reduzida' : ''}
+          {fit < 0.995 ? ' · preview scaled down' : ''}
         </span>
       </div>
       <div ref={boxRef} class="preview-box">
-        <span class="preview-scene">cena do jogo · 1920×1080</span>
+        <span class="preview-scene">game scene · 1920×1080</span>
         {(Object.entries(POS) as [Pos, PosDef][]).map(([k, v]) => (
           <button key={k} class={k === settings.pos ? 'pv-spot on' : 'pv-spot'} title={v.name} style={{ left: v.x, top: v.y }} onClick={() => onPos(k)}>
             <span class="pv-dot" />

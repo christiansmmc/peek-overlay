@@ -2,7 +2,7 @@
 // names are the ones `hotkey::parse` (crates/engine/src/hotkey.rs) accepts.
 
 const KEYMAP: Record<string, string> = {
-  Space: 'Espaço',
+  Space: 'Space',
   Insert: 'Insert',
   Home: 'Home',
   End: 'End',
@@ -46,5 +46,5 @@ const MODIFIER_NAMES = ['Ctrl', 'Alt', 'Shift', 'Win'];
 
 /** Error text for a combo that can't be a global shortcut, or null (the same text as the backend's). */
 export function validateCombo(combo: string[]): string | null {
-  return combo.some((k) => MODIFIER_NAMES.includes(k)) ? null : 'Use pelo menos Ctrl, Alt ou Shift junto com a tecla.';
+  return combo.some((k) => MODIFIER_NAMES.includes(k)) ? null : 'Use at least Ctrl, Alt or Shift with the key.';
 }

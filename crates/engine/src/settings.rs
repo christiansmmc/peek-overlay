@@ -145,6 +145,11 @@ impl Settings {
     pub fn normalized(mut self) -> Settings {
         self.size = snap(self.size, 75, 200);
         self.opacity = snap(self.opacity, 30, 100);
+        for key in &mut self.shortcut {
+            if key == hotkey::LEGACY_SPACE {
+                *key = "Space".to_string();
+            }
+        }
         if hotkey::parse(&self.shortcut).is_err() {
             self.shortcut = default_shortcut();
         }
@@ -279,6 +284,11 @@ mod tests {
         assert_eq!((s.size, s.opacity), (75, 85));
         let s = Settings { size: 82, ..Settings::default() }.normalized();
         assert_eq!(s.size, 80);
+    }
+    #[test]
+    fn legacy_space_key_is_renamed() {
+        let s = Settings { shortcut: vec!["Ctrl".into(), hotkey::LEGACY_SPACE.into()], ..Settings::default() }.normalized();
+        assert_eq!(s.shortcut, vec!["Ctrl", "Space"]);
     }
     #[test]
     fn invalid_shortcut_falls_back_to_default() {

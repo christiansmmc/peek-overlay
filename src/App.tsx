@@ -30,7 +30,7 @@ const merge = (s: Settings, p: SettingsPatch): Settings => ({
 const NO_DATA: MetricsSample = { fps: null, frametimeMs: null, graph: [], graphMaxMs: 0, gpuUse: null, gpuTemp: null, cpuUse: null, cpuTemp: null };
 
 const STYLES: [Style, string][] = [
-  ['line', 'Linha'],
+  ['line', 'Line'],
   ['card', 'Card'],
 ];
 
@@ -74,7 +74,7 @@ export function App() {
         setSt((s) => s && { ...s, driver });
         if (driver === 'installed' && wasInstalling) {
           setSheetOpen(false);
-          flash('Driver instalado. Temperatura da CPU ativada.');
+          flash('Driver installed. CPU temperature is on.');
         }
       }),
       api.on('settings', (settings) => {
@@ -153,16 +153,16 @@ export function App() {
           onNeedsDriver={() => setSheetOpen(true)}
         />
         <div class="controls">
-          <Segmented label="Estilo" options={STYLES} value={settings.style} onChange={(style) => update({ style })} />
-          <Slider label="Tamanho" value={settings.size} min={75} max={200} step={5} onChange={(size) => update({ size })} />
-          <Slider label="Opacidade" value={settings.opacity} min={30} max={100} step={5} onChange={(opacity) => update({ opacity })} />
+          <Segmented label="Style" options={STYLES} value={settings.style} onChange={(style) => update({ style })} />
+          <Slider label="Size" value={settings.size} min={75} max={200} step={5} onChange={(size) => update({ size })} />
+          <Slider label="Opacity" value={settings.opacity} min={30} max={100} step={5} onChange={(opacity) => update({ opacity })} />
         </div>
         <ShortcutField
           shortcut={settings.shortcut}
           hotkeyError={st.hotkeyError}
           onChanged={(combo) => {
             setSt((s) => s && { ...s, hotkeyError: null });
-            flash(`Atalho alterado para ${combo.join(' + ')}`);
+            flash(`Shortcut changed to ${combo.join(' + ')}`);
           }}
         />
         <GeneralToggles general={settings.general} onToggle={(k) => update({ general: { [k]: !settings.general[k] } })} />

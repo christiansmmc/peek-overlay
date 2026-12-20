@@ -23,13 +23,18 @@ pub enum HotkeyError {
 const NAMED_KEYS: &[(&str, u32)] = &[
     ("Num Multiply", 0x6A), ("Num Add", 0x6B), ("Num Subtract", 0x6D),
     ("Num Decimal", 0x6E), ("Num Divide", 0x6F), ("Num Enter", 0x0D),
-    ("Espaço", 0x20), ("Insert", 0x2D), ("Home", 0x24), ("End", 0x23),
+    ("Space", 0x20), ("Insert", 0x2D), ("Home", 0x24), ("End", 0x23),
     ("PgUp", 0x21), ("PgDn", 0x22), ("Del", 0x2E),
     ("↑", 0x26), ("↓", 0x28), ("←", 0x25), ("→", 0x27),
     ("Tab", 0x09), ("Enter", 0x0D), ("Backspace", 0x08), ("Esc", 0x1B),
     ("`", 0xC0), ("-", 0xBD), ("=", 0xBB), ("[", 0xDB), ("]", 0xDD),
     ("\\", 0xDC), (";", 0xBA), ("'", 0xDE), (",", 0xBC), (".", 0xBE), ("/", 0xBF),
+    // Name used before 0.3.0, when the UI was in Portuguese: old settings.json files still have it.
+    (LEGACY_SPACE, 0x20),
 ];
+
+/// The Space key's name in settings.json files written before 0.3.0.
+pub const LEGACY_SPACE: &str = "Espaço";
 
 const KNOWN_CONFLICTS: &[(&str, &str)] = &[
     ("Ctrl+Shift+M", "Discord"),
@@ -107,13 +112,13 @@ pub fn display(combo: &[String]) -> String {
 impl HotkeyError {
     pub fn message(&self, combo: &[String]) -> String {
         match self {
-            HotkeyError::NoModifier => "Use pelo menos Ctrl, Alt ou Shift junto com a tecla.".to_string(),
-            HotkeyError::UnknownKey(_) => "Tecla não suportada. Escolha outra.".to_string(),
+            HotkeyError::NoModifier => "Use at least Ctrl, Alt or Shift with the key.".to_string(),
+            HotkeyError::UnknownKey(_) => "Key not supported. Pick another one.".to_string(),
             HotkeyError::KnownConflict { app } => {
-                format!("{} já é usado por {}. Escolha outra.", display(combo), app)
+                format!("{} is already used by {}. Pick another one.", display(combo), app)
             }
             HotkeyError::InUse => {
-                format!("{} já é usado por outro app. Escolha outra.", display(combo))
+                format!("{} is already used by another app. Pick another one.", display(combo))
             }
         }
     }
@@ -132,7 +137,7 @@ mod tests {
     }
     #[test]
     fn parses_named_keys() {
-        for (name, vk) in [("Espaço", 0x20), ("F12", 0x7B), ("Num 7", 0x67), ("PgUp", 0x21),
+        for (name, vk) in [("Space", 0x20), (LEGACY_SPACE, 0x20), ("F12", 0x7B), ("Num 7", 0x67), ("PgUp", 0x21),
                            ("↑", 0x26), ("`", 0xC0), ("-", 0xBD), ("=", 0xBB), ("Del", 0x2E), ("5", 0x35)] {
             assert_eq!(parse(&s(&["Alt", name])).unwrap().vk, vk, "{name}");
         }
@@ -152,15 +157,15 @@ mod tests {
         assert_eq!(known_conflict(&s(&["Ctrl", "Shift", "O"])), None);
     }
     #[test]
-    fn messages_in_pt_br() {
+    fn messages_in_english() {
         assert_eq!(display(&s(&["Ctrl", "Alt", "P"])), "Ctrl + Alt + P");
         assert_eq!(HotkeyError::KnownConflict { app: "Discord" }.message(&s(&["Ctrl", "Shift", "M"])),
-                   "Ctrl + Shift + M já é usado por Discord. Escolha outra.");
+                   "Ctrl + Shift + M is already used by Discord. Pick another one.");
         assert_eq!(HotkeyError::InUse.message(&s(&["Ctrl", "Shift", "O"])),
-                   "Ctrl + Shift + O já é usado por outro app. Escolha outra.");
+                   "Ctrl + Shift + O is already used by another app. Pick another one.");
         assert_eq!(HotkeyError::NoModifier.message(&s(&["O"])),
-                   "Use pelo menos Ctrl, Alt ou Shift junto com a tecla.");
+                   "Use at least Ctrl, Alt or Shift with the key.");
         assert_eq!(HotkeyError::UnknownKey("Ç".into()).message(&s(&["Ctrl", "Ç"])),
-                   "Tecla não suportada. Escolha outra.");
+                   "Key not supported. Pick another one.");
     }
 }

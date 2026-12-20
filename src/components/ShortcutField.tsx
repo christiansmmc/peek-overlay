@@ -12,7 +12,7 @@ interface Props {
   onChanged(combo: string[]): void;
 }
 
-/** "Atalho mostrar/esconder": click, press a combination, the backend validates and registers it. */
+/** "Show/hide shortcut": click, press a combination, the backend validates and registers it. */
 export function ShortcutField({ shortcut, hotkeyError, onChanged }: Props) {
   const [capturing, setCapturing] = useState(false);
   const [partial, setPartial] = useState<string[]>([]);
@@ -84,12 +84,12 @@ export function ShortcutField({ shortcut, hotkeyError, onChanged }: Props) {
   }, [capturing]);
 
   const shown = error ?? hotkeyError;
-  const hint = capturing ? 'Esc cancela' : (shown ?? 'Clique no campo e pressione a nova combinação');
+  const hint = capturing ? 'Esc cancels' : (shown ?? 'Click the field and press the new combination');
   const keys = capturing ? partial : shortcut;
   return (
     <div class="shortcut">
       <div class="shortcut-text">
-        <span class="shortcut-title">Atalho mostrar/esconder</span>
+        <span class="shortcut-title">Show/hide shortcut</span>
         <span class={shown && !capturing ? 'shortcut-hint err' : 'shortcut-hint'}>{hint}</span>
       </div>
       <button class={capturing ? 'shortcut-field capturing' : error ? 'shortcut-field err' : 'shortcut-field'} onClick={begin} onBlur={cancel}>
@@ -98,7 +98,7 @@ export function ShortcutField({ shortcut, hotkeyError, onChanged }: Props) {
             {k}
           </span>
         ))}
-        {capturing && <span class="shortcut-placeholder">{partial.length ? '+ …' : 'Pressione as teclas…'}</span>}
+        {capturing && <span class="shortcut-placeholder">{partial.length ? '+ …' : 'Press the keys…'}</span>}
       </button>
     </div>
   );

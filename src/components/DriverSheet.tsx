@@ -16,40 +16,40 @@ export function DriverSheet({ driver, onInstall, onClose }: Props) {
           <>
             <div class="sheet-installing">
               <span class="spinner" />
-              <span class="sheet-title">Instalando PawnIO…</span>
+              <span class="sheet-title">Installing PawnIO…</span>
             </div>
-            <span class="sheet-text">Se o Windows pedir permissão, clique em “Sim”. Não feche esta janela.</span>
+            <span class="sheet-text">If Windows asks for permission, click “Yes”. Don't close this window.</span>
             <div class="progress">
               <div class="progress-bar" />
             </div>
           </>
         ) : driver === 'failed' ? (
           <>
-            <span class="sheet-title err">Não foi possível instalar o driver</span>
+            <span class="sheet-title err">Couldn't install the driver</span>
             <span class="sheet-text">
-              A permissão de administrador foi negada ou a instalação foi bloqueada pelo antivírus. As outras métricas continuam funcionando.
+              Administrator permission was denied, or an antivirus blocked the install. The other metrics keep working.
             </span>
             <div class="sheet-actions">
               <button class="btn-secondary" onClick={onClose}>
-                Agora não
+                Not now
               </button>
               <button class="btn-primary" onClick={onInstall}>
-                Tentar de novo
+                Try again
               </button>
             </div>
           </>
         ) : (
           <>
-            <span class="sheet-title">Temperatura da CPU precisa de um driver</span>
+            <span class="sheet-title">CPU temperature needs a driver</span>
             <span class="sheet-text">
-              Para ler o sensor da CPU, o app usa o PawnIO — um driver gratuito e assinado digitalmente. A instalação leva poucos segundos e o Windows vai pedir permissão de administrador.
+              To read the CPU sensor, Peek uses PawnIO, a free, digitally signed driver. It installs in a few seconds, and Windows will ask for administrator permission.
             </span>
             <div class="sheet-actions">
               <button class="btn-secondary" onClick={onClose}>
-                Agora não
+                Not now
               </button>
               <button class="btn-primary" onClick={onInstall}>
-                Instalar
+                Install
               </button>
             </div>
           </>

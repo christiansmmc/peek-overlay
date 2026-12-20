@@ -8,9 +8,9 @@ export function fmtFps(v: number | null): string {
   return v == null ? DASH : String(v);
 }
 
-/** One decimal place with a comma ("6,9"). */
+/** One decimal place ("6.9"). */
 export function fmtMs(v: number | null): string {
-  return v == null ? DASH : v.toFixed(1).replace('.', ',');
+  return v == null ? DASH : v.toFixed(1);
 }
 
 /** "96%" and "71°" joined by " " (Line) or " · " (Card); a missing value is "—". */

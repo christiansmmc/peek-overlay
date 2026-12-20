@@ -8,10 +8,10 @@ use tauri::{App, Manager};
 use crate::config_window;
 
 pub fn build(app: &App) -> tauri::Result<()> {
-    let open = MenuItem::with_id(app, "open", "Configurações", true, None::<&str>)?;
-    let toggle = MenuItem::with_id(app, "toggle", "Mostrar/esconder overlay", true, None::<&str>)?;
+    let open = MenuItem::with_id(app, "open", "Settings", true, None::<&str>)?;
+    let toggle = MenuItem::with_id(app, "toggle", "Show/hide overlay", true, None::<&str>)?;
     let sep = PredefinedMenuItem::separator(app)?;
-    let quit = MenuItem::with_id(app, "quit", "Sair", true, None::<&str>)?;
+    let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
     let menu = Menu::with_items(app, &[&open, &toggle, &sep, &quit])?;
     let mut tray = TrayIconBuilder::new()
         .tooltip("Peek")

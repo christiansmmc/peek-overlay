@@ -50,7 +50,7 @@ export function OverlayCard({ show, sample: s, opacity }: OverlayProps) {
       )}
       {gpu && <BarRow kind="gpu" useOn={show.gpuUse} use={s.gpuUse} tempOn={show.gpuTemp} temp={s.gpuTemp} />}
       {cpu && <BarRow kind="cpu" useOn={show.cpuUse} use={s.cpuUse} tempOn={show.cpuTemp} temp={s.cpuTemp} />}
-      {!show.fps && !show.graph && !gpu && !cpu && <span class="ovc-none">Nenhuma métrica ativa</span>}
+      {!show.fps && !show.graph && !gpu && !cpu && <span class="ovc-none">No metrics on</span>}
     </div>
   );
 }

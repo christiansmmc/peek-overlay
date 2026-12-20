@@ -328,7 +328,7 @@ fn hotkey_hide_suppresses_until_game_exits() {
     d.toggle();
     assert!(!d.visible());
     d.on_foreground(fg(9, false)); d.on_foreground(fg(1, true));
-    assert!(!d.visible(), "Alt+Tab não limpa a supressão");
+    assert!(!d.visible(), "Alt+Tab doesn't clear the suppression");
     d.on_process_exited(1);
     assert!(d.game().is_none());
     d.on_foreground(fg(1, true)); d.on_presenting(1, CONFIRM_MS, 0);

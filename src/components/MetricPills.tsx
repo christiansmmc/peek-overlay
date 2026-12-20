@@ -2,10 +2,10 @@ import type { Availability, DriverState, Metrics } from '../types';
 
 const PILLS: [keyof Metrics, string][] = [
   ['fps', 'FPS'],
-  ['graph', 'Gráfico de frametime'],
-  ['gpuUse', 'GPU uso'],
+  ['graph', 'Frametime graph'],
+  ['gpuUse', 'GPU usage'],
   ['gpuTemp', 'GPU temp.'],
-  ['cpuUse', 'CPU uso'],
+  ['cpuUse', 'CPU usage'],
   ['cpuTemp', 'CPU temp.'],
 ];
 
@@ -32,13 +32,13 @@ function pillState(k: keyof Metrics, availability: Availability, driver: DriverS
     const failed = driver === 'failed';
     return {
       kind: 'driver',
-      sub: failed ? 'instalação falhou' : 'requer driver',
+      sub: failed ? 'install failed' : 'needs driver',
       subClass: failed ? 'err' : 'warn',
-      title: 'Precisa do driver PawnIO (gratuito)',
+      title: 'Needs the free PawnIO driver',
     };
   }
   const a = availability[SOURCE[k]];
-  if (a.state === 'noSensor') return { kind: 'disabled', sub: 'sem sensor', subClass: '', title: a.reason };
+  if (a.state === 'noSensor') return { kind: 'disabled', sub: 'no sensor', subClass: '', title: a.reason };
   return { kind: 'normal', sub: '', subClass: '', title: '' };
 }
 
@@ -51,11 +51,11 @@ interface Props {
   onNeedsDriver(): void;
 }
 
-/** "Métricas": one pill per metric; unavailable ones are dashed and don't respond. */
+/** "Metrics": one pill per metric; unavailable ones are dashed and don't respond. */
 export function MetricPills({ metrics, availability, driver, onToggle, onNeedsDriver }: Props) {
   return (
     <div class="metrics">
-      <span class="section-label">Métricas</span>
+      <span class="section-label">Metrics</span>
       <div class="pills">
         {PILLS.map(([k, label]) => {
           const p = pillState(k, availability, driver);

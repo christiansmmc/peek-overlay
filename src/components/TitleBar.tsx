@@ -9,12 +9,12 @@ export function TitleBar() {
         <span class="titlebar-mark" />
         <span class="titlebar-title">Peek</span>
       </div>
-      <button class="tb-btn" title="Minimizar" onClick={() => api.minimize()}>
+      <button class="tb-btn" title="Minimize" onClick={() => api.minimize()}>
         <svg width="10" height="10" viewBox="0 0 10 10">
           <path d="M0 5.5h10" stroke="currentColor" stroke-width="1" />
         </svg>
       </button>
-      <button class="tb-btn close" title="Fechar (continua na bandeja)" onClick={() => api.close()}>
+      <button class="tb-btn close" title="Close (keeps running in the tray)" onClick={() => api.close()}>
         <svg width="10" height="10" viewBox="0 0 10 10">
           <path d="M0.5 0.5l9 9M9.5 0.5l-9 9" stroke="currentColor" stroke-width="1" />
         </svg>

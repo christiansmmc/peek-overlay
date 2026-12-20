@@ -1,5 +1,5 @@
 //! Overlay layout in logical px at 100%. Measurements come from the approved design
-//! ("Prévia = overlay real"); text widths only through `TextMeasure`.
+//! ("preview = real overlay"); text widths only through `TextMeasure`.
 use super::colors::*;
 use super::format::{fmt_fps, fmt_ms, fmt_pair};
 use crate::frames::stats::downsample_max;
@@ -137,7 +137,7 @@ fn line(mt: &Metrics, s: &MetricsSample, opacity: u32, m: &dyn TextMeasure) -> L
         x += m.width(&val, 12.0, 600);
     }
     if first {
-        let msg = "Nenhuma métrica";
+        let msg = "No metrics";
         body.push(text(x, top12, 12.0, 500, WHITE_65, msg));
         x += m.width(msg, 12.0, 500);
     }
@@ -216,7 +216,7 @@ fn card(mt: &Metrics, s: &MetricsSample, opacity: u32, m: &dyn TextMeasure) -> L
         y += row_h;
     }
     if first {
-        body.push(text(CARD_PAD_X, y, 11.0, 500, WHITE_65, "Nenhuma métrica ativa"));
+        body.push(text(CARD_PAD_X, y, 11.0, 500, WHITE_65, "No metrics on"));
         y += line_box(11.0);
     }
     let h = y + CARD_PAD_BOTTOM;
@@ -281,7 +281,7 @@ mod tests {
     fn card_is_148_wide_and_shows_ms() {
         let l = layout(Style::Card, &all_on(), &sample(), 80, &Fake);
         assert_eq!(l.w, 148.0);
-        assert!(texts(&l).contains(&"6,9 ms".to_string()));
+        assert!(texts(&l).contains(&"6.9 ms".to_string()));
         assert!(texts(&l).contains(&"96% · 71°".to_string()));
     }
     #[test]
@@ -296,8 +296,8 @@ mod tests {
     #[test]
     fn placeholders_when_no_metrics() {
         let none = Metrics { fps: false, graph: false, gpu_use: false, gpu_temp: false, cpu_use: false, cpu_temp: false };
-        assert!(texts(&layout(Style::Line, &none, &sample(), 80, &Fake)).contains(&"Nenhuma métrica".to_string()));
-        assert!(texts(&layout(Style::Card, &none, &sample(), 80, &Fake)).contains(&"Nenhuma métrica ativa".to_string()));
+        assert!(texts(&layout(Style::Line, &none, &sample(), 80, &Fake)).contains(&"No metrics".to_string()));
+        assert!(texts(&layout(Style::Card, &none, &sample(), 80, &Fake)).contains(&"No metrics on".to_string()));
     }
     fn text_prim<'a>(l: &'a Layout, s: &str) -> &'a Prim {
         l.prims.iter().find(|p| matches!(p, Prim::Text { text, .. } if text == s)).unwrap()
@@ -313,7 +313,7 @@ mod tests {
         // Measured from the prototype's overlay markup rendered by Edge at 100%.
         let card = layout(Style::Card, &all_on(), &sample(), 80, &Fake);
         assert_eq!(card.h, 117.0);
-        for s in ["142", "FPS", "6,9 ms"] {
+        for s in ["142", "FPS", "6.9 ms"] {
             assert_eq!(text_baseline(&card, s), 32.0, "{s}");
         }
         assert_eq!((text_top(&card, "GPU"), text_baseline(&card, "GPU")), (73.0, 84.0));

@@ -43,7 +43,7 @@ A referência de funcionalidade é o overlay do [ResetExplode](https://github.co
 - **Roda elevado:** o manifesto pede administrador. A sessão ETW em tempo real e o acesso ao driver PawnIO exigem.
 - **Sem injeção:** FPS e frametime vêm de eventos ETW. Sensores vêm de APIs do Windows ou do driver PawnIO.
 - **UI 100% offline:** nenhuma fonte, imagem ou script de rede.
-- **Idioma:** português do Brasil, com decimal com vírgula ("6,9 ms").
+- **Idioma:** inglês, com decimal com ponto ("6.9 ms"). Até a 0.2.0 a interface era em português do Brasil, com vírgula ("6,9 ms"); os rótulos citados abaixo são os dessa época.
 
 ## 4. Comportamento
 

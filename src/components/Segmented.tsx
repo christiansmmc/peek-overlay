@@ -5,7 +5,7 @@ interface Props<T extends string> {
   onChange(v: T): void;
 }
 
-/** Labeled segmented control ("Estilo": Linha / Card). */
+/** Labeled segmented control ("Style": Line / Card). */
 export function Segmented<T extends string>({ label, options, value, onChange }: Props<T>) {
   return (
     <div class="segmented">

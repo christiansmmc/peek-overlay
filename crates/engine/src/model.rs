@@ -3,10 +3,10 @@ use serde::{Deserialize, Serialize};
 use crate::settings::Settings;
 
 pub const REASON_NEEDS_ADMIN: &str = "Execute o app como administrador.";
-pub const REASON_NO_GPU_TEMP: &str = "Esta GPU não informa a temperatura.";
-pub const REASON_NO_GPU_COUNTERS: &str = "Contadores de GPU indisponíveis.";
-pub const REASON_NO_CPU_COUNTERS: &str = "Contadores de CPU indisponíveis.";
-pub const REASON_CPU_UNSUPPORTED: &str = "Este processador não é suportado.";
+pub const REASON_NO_GPU_TEMP: &str = "This GPU doesn't report its temperature.";
+pub const REASON_NO_GPU_COUNTERS: &str = "GPU counters unavailable.";
+pub const REASON_NO_CPU_COUNTERS: &str = "CPU counters unavailable.";
+pub const REASON_CPU_UNSUPPORTED: &str = "This processor isn't supported.";
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -60,7 +60,7 @@ pub struct Status {
     /// hidden until the detected game is in front.
     pub overlay_visible: bool,
     pub game_name: Option<String>,
-    /// Latest foreground app outside the built-in ignore list, offered to "marcar como jogo".
+    /// Latest foreground app outside the built-in ignore list, offered to "mark as game".
     pub last_app_name: Option<String>,
     pub overlay_waiting: bool,
 }

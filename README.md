@@ -25,7 +25,7 @@ No DLL injection. No DirectX hooks. No reading game memory. Everything comes fro
 
 > *just a peek.*
 
-Rust engine + Tauri 2 shell. Software-rendered Direct2D overlay. Settings in a WebView2 window that only exists while it's open. UI in Brazilian Portuguese.
+Rust engine + Tauri 2 shell. Software-rendered Direct2D overlay. Settings in a WebView2 window that only exists while it's open. UI in English.
 
 <p align="center">
   <img src="docs/screenshots/hero.jpg" alt="Peek's card in the top-right corner of The Witcher 3" />
@@ -43,11 +43,11 @@ Personal project, used on Windows 11 x64 with an AMD Ryzen 7 5800X and an NVIDIA
 
 **GPU usage that matches Steam.** On NVIDIA cards it reads NVML — the same number Steam's overlay, MSI Afterburner and RivaTuner show. Other GPUs use Windows' engine counters (the Task Manager number). GPU temperature comes from D3DKMT, also the Task Manager source.
 
-**CPU temperature, optional.** Reading it needs the signed [PawnIO](https://pawnio.eu/) driver. If it isn't there, the *CPU temp.* pill says *requer driver*; one click installs the official package through `winget`.
+**CPU temperature, optional.** Reading it needs the signed [PawnIO](https://pawnio.eu/) driver. If it isn't there, the *CPU temp.* pill says *needs driver*; one click installs the official package through `winget`.
 
 **Knows when you're playing.** A fullscreen or borderless window, or a program from a game library folder (Steam, Epic, GOG, Xbox, EA, Ubisoft) or from your own list, becomes *the game* once it keeps presenting frames for ~2 s: its name shows in the settings, the overlay can appear by itself, and FPS follows that process. Browsers, terminals, chat apps, editors and launchers are ignored. Everything is event-driven — focus changes, window moves, process exit — not polling.
 
-**Hide outside the game.** With *Esconder fora do jogo* on (the default), an overlay you turned on by hand shows over the game or any fullscreen / known-game window in front, so the hotkey still works in games Peek can't confirm, such as Vulkan and OpenGL ones (FPS shows "—" there). Everywhere else — the desktop, browsers, terminals, chat, editors — it waits hidden (*Overlay ativo · aguardando jogo*), and ETW and the sensors stop until a game is back in front.
+**Hide outside the game.** With *Hide outside the game* on (the default), an overlay you turned on by hand shows over the game or any fullscreen / known-game window in front, so the hotkey still works in games Peek can't confirm, such as Vulkan and OpenGL ones (FPS shows "—" there). Everywhere else — the desktop, browsers, terminals, chat, editors — it waits hidden (*Overlay on · waiting for a game*), and ETW and the sensors stop until a game is back in front.
 
 **Light when idle.** Hidden, Peek is a tray icon and a sleeping thread: ~10 MB and 0 % CPU, no timers, no ETW session. The settings window is created when you open it and destroyed when you close it, taking its WebView2 processes with it.
 
@@ -123,7 +123,7 @@ The real-time ETW session that delivers present events (the FPS) and the PawnIO 
 
 - **Exclusive fullscreen** can't be overlaid by a separate window. Most DX11/DX12 games on Windows 11 run in a mode that allows it; if one doesn't, use borderless.
 - **FPS needs DXGI or D3D9.** Vulkan and OpenGL games show "—" for now.
-- **Game detection is a heuristic.** A program counts as a game if it is not on the built-in ignore list and it is fullscreen or borderless, sits in a game library folder, or is one you marked. An unusual fullscreen app might still be taken for a game, and a windowed game outside those folders (Battle.net isn't covered, and an Epic or GOG game installed in a custom folder after Peek started is only seen after a restart) isn't recognized. Fix either case in the settings: *não é jogo* on the detected game, or *marcar como jogo* on the last app you used. Your choices are saved as full exe paths in `gameRules` (`games` / `notGames`) in `settings.json`; to clear them, edit that file with Peek closed (*Sair* in the tray menu), since Peek reads it only at start and rewrites it on every change. *Esconder fora do jogo* keeps the overlay off the desktop and other windowed apps.
+- **Game detection is a heuristic.** A program counts as a game if it is not on the built-in ignore list and it is fullscreen or borderless, sits in a game library folder, or is one you marked. An unusual fullscreen app might still be taken for a game, and a windowed game outside those folders (Battle.net isn't covered, and an Epic or GOG game installed in a custom folder after Peek started is only seen after a restart) isn't recognized. Fix either case in the settings: *not a game* on the detected game, or *mark as game* on the last app you used. Your choices are saved as full exe paths in `gameRules` (`games` / `notGames`) in `settings.json`; to clear them, edit that file with Peek closed (*Quit* in the tray menu), since Peek reads it only at start and rewrites it on every change. *Hide outside the game* keeps the overlay off the desktop and other windowed apps.
 
 What's planned next — Vulkan/OpenGL FPS, signed installers, and a list of known small issues — is in [ROADMAP.md](ROADMAP.md).
 

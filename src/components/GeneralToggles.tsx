@@ -3,10 +3,10 @@ import type { Settings } from '../types';
 type General = Settings['general'];
 
 const ROWS: [keyof General, string][] = [
-  ['startup', 'Iniciar com o Windows'],
-  ['minimized', 'Abrir minimizado na bandeja'],
-  ['autoShow', 'Mostrar overlay sozinho ao abrir um jogo'],
-  ['hideOutsideGame', 'Esconder fora do jogo'],
+  ['startup', 'Start with Windows'],
+  ['minimized', 'Start minimized to the tray'],
+  ['autoShow', 'Show the overlay when a game opens'],
+  ['hideOutsideGame', 'Hide outside the game'],
 ];
 
 interface Props {
@@ -14,11 +14,11 @@ interface Props {
   onToggle(k: keyof General): void;
 }
 
-/** "Geral": four switches; the whole row is clickable. */
+/** "General": four switches; the whole row is clickable. */
 export function GeneralToggles({ general, onToggle }: Props) {
   return (
     <div class="general">
-      <span class="section-label">Geral</span>
+      <span class="section-label">General</span>
       {ROWS.map(([k, label]) => (
         <div key={k} class={general[k] ? 'toggle-row on' : 'toggle-row'} role="switch" aria-checked={general[k]} onClick={() => onToggle(k)}>
           <span class="toggle-label">{label}</span>

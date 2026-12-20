@@ -48,7 +48,7 @@ pub fn startup_hotkey_error(combo: &[String], r: &Result<(), HotkeyError>) -> Op
     r.as_ref().err().map(|e| e.message(combo))
 }
 
-/// A foreground app that "marcar como jogo" can list and nominate.
+/// A foreground app that "mark as game" can list and nominate.
 #[derive(Clone)]
 struct LastApp {
     pid: u32,
@@ -71,7 +71,7 @@ struct Inner {
     config_open: bool,
     /// Display name of the detected game.
     game_name: Option<String>,
-    /// Normalized image path of the detected game, read with its name: what "não é jogo" lists.
+    /// Normalized image path of the detected game, read with its name: what "not a game" lists.
     game_path: Option<String>,
     /// Latest foreground window: fallback for the game's title once its window is gone.
     last_fg: Option<ForegroundInfo>,
@@ -333,14 +333,14 @@ impl Controller {
         Ok(self.publish_settings(settings))
     }
 
-    /// "Não é jogo": saves the detected game's executable on `notGames` and ends the game as if it
+    /// "Not a game": saves the detected game's executable on `notGames` and ends the game as if it
     /// had closed. Emits `"settings"`.
     pub fn mark_not_game(&self) -> Result<Settings, String> {
         let settings = {
             let mut g = self.inner();
             // The game the UI was told about, whose path `retarget` read with its name.
-            let pid = g.synced_game.ok_or("Nenhum jogo detectado.")?;
-            let path = g.game_path.clone().ok_or("Caminho do jogo indisponível.")?;
+            let pid = g.synced_game.ok_or("No game detected.")?;
+            let path = g.game_path.clone().ok_or("The game's path is unavailable.")?;
             let mut next = g.settings.clone();
             next.game_rules.mark_not_game(&path);
             let next = self.adopt_settings(&mut g, next)?;
@@ -350,13 +350,13 @@ impl Controller {
         Ok(self.publish_settings(settings))
     }
 
-    /// "Marcar como jogo": saves the last app's executable on `games` and, while its window is
+    /// "Mark as game": saves the last app's executable on `games` and, while its window is
     /// open, nominates it so it is confirmed even in the background. Emits `"settings"`.
     pub fn mark_game(&self) -> Result<Settings, String> {
         let settings = {
             let mut g = self.inner();
             let Some(LastApp { pid, hwnd, path: Some(path), .. }) = g.last_app.clone() else {
-                return Err("Nenhum app para marcar.".into());
+                return Err("No app to mark.".into());
             };
             let mut next = g.settings.clone();
             next.game_rules.mark_game(&path);
@@ -855,7 +855,7 @@ mod tests {
     #[test]
     fn startup_hotkey_error_message() {
         assert_eq!(startup_hotkey_error(&s(&["Ctrl", "Shift", "O"]), &Err(HotkeyError::InUse)).as_deref(),
-                   Some("Ctrl + Shift + O já é usado por outro app. Escolha outra."));
+                   Some("Ctrl + Shift + O is already used by another app. Pick another one."));
         assert_eq!(startup_hotkey_error(&s(&["Ctrl", "Shift", "O"]), &Ok(())), None);
     }
     #[test]
@@ -923,9 +923,9 @@ mod tests {
     fn try_set_hotkey_blocks_bad_and_known_combos_and_saves_good_ones() {
         let (c, log, dir) = controller(Settings::default());
         let r = c.try_set_hotkey(s(&["Ctrl", "Shift", "M"]));
-        assert_eq!(r, HotkeyResult { ok: false, error: Some("Ctrl + Shift + M já é usado por Discord. Escolha outra.".into()) });
+        assert_eq!(r, HotkeyResult { ok: false, error: Some("Ctrl + Shift + M is already used by Discord. Pick another one.".into()) });
         let r = c.try_set_hotkey(s(&["O"]));
-        assert_eq!(r.error.as_deref(), Some("Use pelo menos Ctrl, Alt ou Shift junto com a tecla."));
+        assert_eq!(r.error.as_deref(), Some("Use at least Ctrl, Alt or Shift with the key."));
         assert_eq!(c.state().settings.shortcut, s(&["Ctrl", "Shift", "O"]));
         assert!(log.payloads("settings").is_empty());
 
@@ -1281,7 +1281,7 @@ mod tests {
         holder.register_hotkey(hotkey::parse(&combo).unwrap()).unwrap();
         let (c, log, _dir) = controller(Settings { shortcut: combo, ..Settings::default() });
         c.start();
-        assert_eq!(c.state().hotkey_error.as_deref(), Some("Ctrl + Alt + Shift + F10 já é usado por outro app. Escolha outra."));
+        assert_eq!(c.state().hotkey_error.as_deref(), Some("Ctrl + Alt + Shift + F10 is already used by another app. Pick another one."));
 
         c.set_config_open(true);
         let deadline = std::time::Instant::now() + std::time::Duration::from_secs(3);
